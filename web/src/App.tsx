@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
 import tour from "virtual:tour";
 import { CommandPalette } from "./components/CommandPalette";
@@ -8,7 +9,7 @@ import { ShortcutsDialog } from "./components/ShortcutsDialog";
 import { Sidebar } from "./components/Sidebar";
 import { StepView } from "./components/StepView";
 import { ProgressProvider, useProgress } from "./hooks/useProgress";
-import { useHashRoute } from "./hooks/useHashRoute";
+import { routePath, useHashRoute } from "./hooks/useHashRoute";
 import { useTheme } from "./hooks/useTheme";
 
 function NotFound({ onHome }: { onHome: () => void }) {
@@ -94,8 +95,11 @@ function TourApp() {
     return () => window.removeEventListener("keydown", onKey);
   }, [currentIndex, currentStep, markComplete, navigate, paletteOpen, route, shortcutsOpen]);
 
+  const analyticsPath = routePath(route);
+
   return (
     <div className={`app ${embed ? "app--embed" : ""}`}>
+      {import.meta.env.PROD && <Analytics route={analyticsPath} path={analyticsPath} />}
       <a className="skip-link" href="#main">Skip to content</a>
 
       {!embed && (

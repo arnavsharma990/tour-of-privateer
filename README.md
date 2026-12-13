@@ -95,7 +95,9 @@ The web app is static.
 
 - **Vercel**: import this repository and set the project **Root Directory** to
   `web`. The checked-in `web/vercel.json` installs, builds, and serves `dist`.
-  Hash routing means no rewrite rules are needed.
+  Hash routing means no rewrite rules are needed. Vercel Web Analytics is wired
+  in `web/src/App.tsx` and reports each hash route as its own page view; enable
+  Analytics on the Vercel project to start collecting it.
 - **Any static host**: `cd web && npm ci && npm run build`, then serve
   `web/dist`. Set `TOUR_BASE` when serving from a subpath.
 

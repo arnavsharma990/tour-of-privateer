@@ -2,6 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 
 export type Route = { name: "home" } | { name: "step"; id: string };
 
+/** A stable, path-shaped label for analytics and deep links. */
+export function routePath(route: Route): string {
+  return route.name === "home" ? "/" : `/step/${route.id}`;
+}
+
 export function parseHash(hash: string): Route {
   const clean = hash.replace(/^#\/?/, "");
   if (clean.startsWith("step/")) {
