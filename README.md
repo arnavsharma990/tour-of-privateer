@@ -88,6 +88,16 @@ go build -o demo .
 Or use the Makefile from the repository root: `make dev`, `make validate`,
 `make test`, `make build`, `make check`.
 
+## Deploy
+
+The web app is static.
+
+- **Vercel**: import this repository and leave the root directory at the repo
+  root. The checked-in `vercel.json` installs `web/`, builds it, and serves
+  `web/dist`. Hash routing means no rewrite rules are needed.
+- **Any static host**: `cd web && npm ci && npm run build`, then serve
+  `web/dist`. Set `TOUR_BASE` when serving from a subpath.
+
 ## Interactivity, honestly
 
 The terminal in the web app is a **recording**, not a sandbox. It teaches the
