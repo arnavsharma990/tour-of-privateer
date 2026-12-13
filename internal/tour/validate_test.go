@@ -111,6 +111,25 @@ func TestValidateWarnsOverWordBudget(t *testing.T) {
 	}
 }
 
+func TestValidateExerciseNeedsAnswer(t *testing.T) {
+	tour := validTour()
+	tour.Steps[0].Body = ":::exercise\nDo it.\n:::"
+
+	issues := Validate(tour, ValidateOptions{})
+	if !hasIssue(issues, "needs answer") {
+		t.Fatalf("expected an exercise answer issue, got %v", issues)
+	}
+}
+
+func TestValidateAcceptsExercise(t *testing.T) {
+	tour := validTour()
+	tour.Steps[0].Body = ":::exercise{answer=\"pvtr version\"}\nDo it.\n:::"
+
+	if issues := Validate(tour, ValidateOptions{}); len(issues) != 0 {
+		t.Fatalf("unexpected issues: %v", issues)
+	}
+}
+
 func TestValidateFindsEmptyTerminal(t *testing.T) {
 	tour := validTour()
 	tour.Steps[0].Body = ":::terminal{title=\"Nope\"}\nno prompt here\n:::"

@@ -2,8 +2,10 @@ import type { Block, Step, Tour } from "../content/types";
 import { useProgress } from "../hooks/useProgress";
 import { Callout } from "./Callout";
 import { Checkpoint } from "./Checkpoint";
+import { Exercise } from "./Exercise";
 import { Icon } from "./Icon";
 import { Markdown } from "./Markdown";
+import { Notes } from "./Notes";
 import { Quiz } from "./Quiz";
 import { Terminal } from "./Terminal";
 
@@ -34,6 +36,17 @@ function BlockView({ block, step }: { block: Block; step: Step }) {
       return <Callout tone={block.tone} title={block.title} html={block.html} />;
     case "checkpoint":
       return <Checkpoint stepId={step.id} items={block.items} />;
+    case "exercise":
+      return (
+        <Exercise
+          stepId={step.id}
+          blockKey={block.key}
+          promptHtml={block.promptHtml}
+          answers={block.answers}
+          hintHtml={block.hintHtml}
+          successHtml={block.successHtml}
+        />
+      );
     default:
       return null;
   }
@@ -97,6 +110,8 @@ export function StepView({ tour, step, onNavigate, onHome }: StepViewProps) {
           {done ? "Completed" : "Mark this step complete"}
         </button>
       </div>
+
+      <Notes stepId={step.id} />
 
       <nav className="stepnav-footer" aria-label="Step navigation">
         {previous ? (

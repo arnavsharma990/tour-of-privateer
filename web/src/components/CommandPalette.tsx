@@ -12,7 +12,15 @@ interface CommandPaletteProps {
 }
 
 type PaletteItem =
-  | { kind: "step"; id: string; title: string; hint: string; track: string; step: Step }
+  | {
+      kind: "step";
+      id: string;
+      title: string;
+      hint: string;
+      track: string;
+      step: Step;
+      bodyMatches: string[];
+    }
   | { kind: "action"; id: string; title: string; hint: string; icon: IconName; run: () => void };
 
 function score(item: PaletteItem, terms: string[]): number {
@@ -23,14 +31,17 @@ function score(item: PaletteItem, terms: string[]): number {
   for (const term of terms) {
     const inTitle = title.indexOf(term);
     const inHint = hint.indexOf(term);
-    if (inTitle === -1 && inHint === -1) return -1;
+    const inBody = item.kind === "step" && item.bodyMatches.includes(term);
+    if (inTitle === -1 && inHint === -1 && !inBody) return -1;
 
-    if (inTitle === 0) total += 12;
-    else if (inTitle > 0) total += 8 - Math.min(inTitle, 6);
-    else total += 3;
+    if (inTitle === 0) total += 20;
+    else if (inTitle > 0) total += 12;
+    else if (inHint >= 0) total += 6;
+    else total += 2;
   }
   return total;
 }
+
 
 /**
  * Keyboard-first command palette.
@@ -68,6 +79,7 @@ export function CommandPalette({
   );
 
   const items = useMemo<PaletteItem[]>(() => {
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
     const trackById = new Map(tour.tracks.map((track) => [track.id, track]));
     const steps: PaletteItem[] = tour.steps.map((step) => ({
       kind: "step",
@@ -76,9 +88,9 @@ export function CommandPalette({
       hint: step.summary,
       track: trackById.get(step.track)?.short ?? step.track,
       step,
+      bodyMatches: terms.filter((term) => tour.searchIndex[term]?.includes(step.id)),
     }));
     const all: PaletteItem[] = [...actions, ...steps];
-    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
 
     if (terms.length === 0) return all;
 

@@ -23,6 +23,7 @@ const tour: Tour = {
       steps: [],
     },
   ],
+  searchIndex: { idempotent: ["run"] },
   steps: [
     {
       id: "publish",
@@ -71,6 +72,17 @@ describe("CommandPalette", () => {
     await user.keyboard("{Enter}");
 
     expect(onNavigate).toHaveBeenCalledWith("publish");
+  });
+
+  it("matches step text through the search index", async () => {
+    const user = userEvent.setup();
+    const { onNavigate } = renderPalette();
+
+    const input = screen.getByRole("combobox", { name: "Search steps and commands" });
+    await user.type(input, "idempotent");
+    await user.keyboard("{Enter}");
+
+    expect(onNavigate).toHaveBeenCalledWith("run");
   });
 
   it("closes on Escape", async () => {

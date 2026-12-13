@@ -969,10 +969,16 @@
   border-radius: 3px;
 }
 
+.terminal__count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--term-muted);
+}
+
 .terminal__actions {
   display: flex;
   gap: 3px;
-  margin-left: auto;
 }
 
 .terminal__actions button {
@@ -1010,7 +1016,31 @@
 }
 
 .term-line--cmd {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   color: #dff8eb;
+}
+
+.term-command {
+  flex: 1;
+  min-width: 0;
+}
+
+.term-copy {
+  flex: 0 0 auto;
+  padding: 0 3px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--term-muted);
+  opacity: 0.55;
+  border-radius: 2px;
+}
+
+.term-copy:hover,
+.term-copy:focus-visible {
+  color: var(--term-green);
+  opacity: 1;
 }
 
 .term-prompt {
@@ -1389,6 +1419,193 @@
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Exercise
+   -------------------------------------------------------------------------- */
+
+.exercise {
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.exercise--solved {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+}
+
+.exercise__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+.exercise__prompt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.exercise__prompt p {
+  color: var(--text-muted);
+}
+
+.exercise__form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-top: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.exercise__form:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.exercise__mark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.exercise__form input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.exercise__form input::placeholder {
+  color: var(--text-faint);
+}
+
+.exercise__feedback {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.exercise__feedback--ok {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--success);
+}
+
+.exercise__feedback--no {
+  color: var(--danger);
+}
+
+.exercise__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.exercise__hint {
+  padding-left: 10px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  border-left: 1px solid var(--border);
+}
+
+.exercise__answer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.exercise__answer code {
+  padding: 1px 4px;
+  font-size: 10.5px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.exercise__success {
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* --------------------------------------------------------------------------
+   Notes
+   -------------------------------------------------------------------------- */
+
+.notes {
+  margin: 0 0 18px;
+}
+
+.notes summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--text-faint);
+  cursor: pointer;
+  list-style: none;
+}
+
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes summary:hover {
+  color: var(--text-muted);
+}
+
+.notes[open] summary {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.notes textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 11px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text);
+  resize: vertical;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+}
+
+.notes textarea:focus {
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.notes__hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 9.5px;
+  color: var(--text-faint);
 }
 
 /* --------------------------------------------------------------------------

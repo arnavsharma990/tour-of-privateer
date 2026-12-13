@@ -41,8 +41,9 @@ check. Each track ends with a checkpoint rather than a certificate.
 
 - **A real web app** (`web/`) with the official Privateer mark, track
   navigation, progress that survives a reload, a keyboard command palette
-  (`⌘K` / `Ctrl K`), quizzes, checkpoints, light/dark themes, and a scripted
-  terminal you can type into, take hints from, or reveal.
+  (`⌘K` / `Ctrl K`) with full-text step search, quizzes, free-text exercises,
+  checkpoints, per-step notes, light/dark themes, and a scripted terminal with
+  tab completion and history.
 - **Content as Markdown** (`content/`), not hard-coded JSX. A custom directive
   syntax (`:::terminal`, `:::quiz`, `:::callout`, `:::checkpoint`) compiles to a
   serializable JSON AST at build time.

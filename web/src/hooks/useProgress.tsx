@@ -11,7 +11,7 @@ import type { ProgressState } from "../content/types";
 
 const STORAGE_KEY = "tour-of-privateer/progress/v1";
 
-const EMPTY: ProgressState = { completed: [], checkpoints: {}, quizzes: {} };
+const EMPTY: ProgressState = { completed: [], checkpoints: {}, quizzes: {}, exercises: {}, notes: {} };
 
 function isProgressState(value: unknown): value is ProgressState {
   if (typeof value !== "object" || value === null) return false;
@@ -29,7 +29,13 @@ export function readProgress(raw: string | null): ProgressState {
   if (!raw) return EMPTY;
   try {
     const parsed: unknown = JSON.parse(raw);
-    return isProgressState(parsed) ? parsed : EMPTY;
+    if (!isProgressState(parsed)) return EMPTY;
+    return {
+      ...EMPTY,
+      ...parsed,
+      exercises: parsed.exercises ?? {},
+      notes: parsed.notes ?? {},
+    };
   } catch {
     return EMPTY;
   }
@@ -45,6 +51,10 @@ interface ProgressContextValue {
   isCheckpoint: (stepId: string, index: number) => boolean;
   setQuiz: (key: string, choice: number) => void;
   quizChoice: (key: string) => number | undefined;
+  solveExercise: (key: string) => void;
+  isExerciseSolved: (key: string) => boolean;
+  note: (stepId: string) => string;
+  setNote: (stepId: string, value: string) => void;
   reset: () => void;
 }
 
@@ -106,6 +116,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setState((current) => ({ ...current, quizzes: { ...current.quizzes, [key]: choice } }));
   }, []);
 
+  const solveExercise = useCallback((key: string) => {
+    setState((current) =>
+      current.exercises[key] ? current : { ...current, exercises: { ...current.exercises, [key]: true } },
+    );
+  }, []);
+
+  const setNote = useCallback((stepId: string, value: string) => {
+    setState((current) => ({ ...current, notes: { ...current.notes, [stepId]: value } }));
+  }, []);
+
   const reset = useCallback(() => setState(EMPTY), []);
 
   const value = useMemo<ProgressContextValue>(
@@ -119,9 +139,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       isCheckpoint: (stepId, index) => state.checkpoints[stepId]?.[index] ?? false,
       setQuiz,
       quizChoice: (key) => state.quizzes[key],
+      solveExercise,
+      isExerciseSolved: (key) => state.exercises[key] ?? false,
+      note: (stepId) => state.notes[stepId] ?? "",
+      setNote,
       reset,
     }),
-    [state, markComplete, reset, setCheckpoint, setQuiz, toggleComplete],
+    [state, markComplete, reset, setCheckpoint, setNote, setQuiz, solveExercise, toggleComplete],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

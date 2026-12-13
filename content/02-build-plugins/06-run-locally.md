@@ -18,6 +18,12 @@ $ pvtr list
 | local/demo   | -         | true       | true               |
 :::
 
+:::exercise{answer="pvtr install --local ./demo || pvtr install --local demo" hint="Use the local install flag and point at the binary."}
+Install the `./demo` binary as a local plugin.
+---
+`--local <path>` records it as `local/<binary>`, in this case `local/demo`.
+:::
+
 A local install is named `local/<binary>`. It is not signed, so it is exactly
 what you want while developing and exactly what you do not want in production.
 

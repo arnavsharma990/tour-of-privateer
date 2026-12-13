@@ -45,6 +45,12 @@ orchestrator := &pluginkit.EvaluationOrchestrator{
 }
 ```
 
+:::exercise{answer="pvtr publish" hint="One command assembles, pushes, signs and syncs."}
+Publish the built plugin from the repository root.
+---
+`pvtr publish` reads the coordinate and evaluated catalogs from the binary itself.
+:::
+
 `pvtr publish` reads the coordinate and evaluated catalogs from the built
 binary itself, not from flags. That is why they cannot be forged at publish
 time by someone who does not own the plugin source.

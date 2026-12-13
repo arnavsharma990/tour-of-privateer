@@ -81,6 +81,23 @@ describe("renderBlocks", () => {
     expect(quiz.explanationHtml).toContain("Because");
   });
 
+  it("renders an exercise with answer alternatives", () => {
+    const blocks = renderBlocks(
+      ':::exercise{answer="pvtr version || pvtr --version" hint="Try `pvtr`"}\nRun it.\n---\nIt prints the version.\n:::',
+    );
+    const exercise = blocks[0];
+    if (exercise.type !== "exercise") throw new Error("expected an exercise");
+
+    expect(exercise.answers).toEqual(["pvtr version", "pvtr --version"]);
+    expect(exercise.hintHtml).toContain("pvtr");
+    expect(exercise.successHtml).toContain("prints the version");
+    expect(exercise.key).toMatch(/^[a-z0-9]+$/);
+  });
+
+  it("rejects an exercise without an answer", () => {
+    expect(() => renderBlocks(":::exercise\nDo it.\n:::")).toThrow(/needs answer/);
+  });
+
   it("rejects a quiz with no correct option", () => {
     expect(() =>
       renderBlocks(':::quiz{question="Pick"}\n- one\n- two\n:::'),

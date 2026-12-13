@@ -34,6 +34,38 @@ describe("Terminal", () => {
     expect(input).toHaveValue("pvtr version");
   });
 
+  it("completes the next command with Tab", async () => {
+    const user = userEvent.setup();
+    render(<Terminal title="Test" commands={commands} />);
+
+    const input = screen.getByLabelText("Terminal command");
+    await user.type(input, "pvtr");
+    await user.keyboard("{Tab}");
+
+    expect(input).toHaveValue("pvtr version");
+  });
+
+  it("recalls a submitted command with ArrowUp", async () => {
+    const user = userEvent.setup();
+    render(<Terminal title="Test" commands={commands} />);
+
+    const input = screen.getByLabelText("Terminal command");
+    await user.type(input, "pvtr nope{Enter}");
+    await user.keyboard("{ArrowUp}");
+
+    expect(input).toHaveValue("pvtr nope");
+  });
+
+  it("shows how many commands have run", async () => {
+    const user = userEvent.setup();
+    render(<Terminal title="Test" commands={commands} />);
+
+    expect(screen.getByText("0/2")).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Terminal command"));
+    await user.keyboard("{Enter}");
+    expect(screen.getByText("1/2")).toBeInTheDocument();
+  });
+
   it("reveals the whole session", async () => {
     const user = userEvent.setup();
     render(<Terminal title="Test" commands={commands} />);

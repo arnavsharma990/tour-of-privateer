@@ -88,6 +88,24 @@ Binary: /opt/homebrew/bin/pvtr
 - Ask about a decision, not a fact you just printed. "Which command would you
   run next?" beats "What is the flag called?"
 
+### Exercise
+
+```md
+:::exercise{answer="pvtr list --installable" hint="Start with `pvtr list`."}
+Write the command that lists every plugin you can install.
+---
+`--installable` asks grc.store what is available.
+:::
+```
+
+- `answer` is required. Separate accepted alternatives with `||`.
+- Answers are compared after trimming, collapsing whitespace, and dropping a
+  leading `$ `.
+- `hint` is inline Markdown and stays hidden until requested.
+- Text after the first `---` is shown only after a correct answer.
+- Use an exercise for a decision or a command the reader should produce, not
+  for trivia a quiz already covers.
+
 ### Checkpoint
 
 ```md
@@ -150,6 +168,7 @@ also gets a warning from `validate`.
 | `unknown directive :::sandbox` | Use one of the four supported names, or add a renderer first. |
 | `a quiz needs exactly one option marked with '+'` | Mark one option `+`, the rest `-`. |
 | `a terminal needs at least one '$ command'` | Add a prompt line or remove the block. |
+| `an exercise needs answer="..."` | Add the expected answer to the directive header. |
 | `duplicate step id` | Rename `id` in one of the files. |
 | `frontmatter is missing last-verified` | Add `last-verified: YYYY-MM-DD`. |
 | `local link target ... does not exist` | Fix the relative path or remove the link. |

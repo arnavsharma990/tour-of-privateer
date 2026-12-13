@@ -52,6 +52,7 @@ var (
 	quizOption     = regexp.MustCompile(`^([-+])\s+\S`)
 	checkpointItem = regexp.MustCompile(`^[-*]\s+\S`)
 	linkTarget     = regexp.MustCompile(`\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)`)
+	exerciseAnswer = regexp.MustCompile(`answer\s*=\s*"([^"]*\S[^"]*)"`)
 )
 
 var knownDirectives = map[string]bool{
@@ -59,6 +60,7 @@ var knownDirectives = map[string]bool{
 	"quiz":       true,
 	"callout":    true,
 	"checkpoint": true,
+	"exercise":   true,
 }
 
 // Validate checks the manifest and every loaded step. It returns every issue
@@ -163,8 +165,9 @@ func Validate(t *Tour, opts ValidateOptions) []Issue {
 }
 
 type directiveBlock struct {
-	Name string
-	Body string
+	Name   string
+	Body   string
+	Header string
 }
 
 // scanDirectives returns every ::: block and any structural problems. Fenced
@@ -217,7 +220,11 @@ func scanDirectives(markdown string) ([]directiveBlock, []string) {
 			problems = append(problems, fmt.Sprintf("unclosed directive :::%s", name))
 			return blocks, problems
 		}
-		blocks = append(blocks, directiveBlock{Name: name, Body: strings.Join(lines[start:index], "\n")})
+		blocks = append(blocks, directiveBlock{
+			Name:   name,
+			Body:   strings.Join(lines[start:index], "\n"),
+			Header: line,
+		})
 	}
 
 	if fence != "" {
@@ -274,6 +281,10 @@ func validateBody(step Step, add func(string, Severity, string, ...any)) {
 			}
 			if count == 0 {
 				add(step.Path, Error, "a checkpoint needs at least one `- item`")
+			}
+		case "exercise":
+			if !exerciseAnswer.MatchString(block.Header) {
+				add(step.Path, Error, `an exercise needs answer="..."`)
 			}
 		}
 	}

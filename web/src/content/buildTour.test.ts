@@ -22,6 +22,12 @@ describe("buildTour", () => {
     }
   });
 
+  it("builds an inverted search index", () => {
+    const ids = tour.searchIndex["plugin"] ?? [];
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) expect(tour.steps.some((step) => step.id === id)).toBe(true);
+  });
+
   it("orders steps by filename inside each track", () => {
     for (const track of tour.tracks) {
       expect(track.steps.map((step) => step.order)).toEqual(track.steps.map((_, index) => index));

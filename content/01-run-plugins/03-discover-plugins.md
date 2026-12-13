@@ -21,6 +21,12 @@ Plugins that can be installed:
 
 :::
 
+:::exercise{answer="pvtr list --installable" hint="Start with `pvtr list` and add the flag that means available to install."}
+Write the command that lists every plugin you can install.
+---
+`--installable` asks grc.store what is available. Plain `pvtr list` shows what is already installed.
+:::
+
 Presence on grc.store is discovery, not a security review. The install output
 names the signer identity, and `pvtr install` verifies the signature and digest
 chain before writing anything.

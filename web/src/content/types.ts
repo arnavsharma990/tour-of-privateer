@@ -25,7 +25,15 @@ export type Block =
       explanationHtml?: string;
     }
   | { type: "callout"; tone: CalloutTone; title?: string; html: string }
-  | { type: "checkpoint"; items: string[] };
+  | { type: "checkpoint"; items: string[] }
+  | {
+      type: "exercise";
+      key: string;
+      promptHtml: string;
+      answers: string[];
+      hintHtml?: string;
+      successHtml?: string;
+    };
 
 export interface Step {
   id: string;
@@ -66,10 +74,14 @@ export interface Tour {
   manifest: TourManifest;
   tracks: Track[];
   steps: Step[];
+  /** Token -> step ids, built at compile time for the command palette. */
+  searchIndex: Record<string, string[]>;
 }
 
 export interface ProgressState {
   completed: string[];
   checkpoints: Record<string, boolean[]>;
   quizzes: Record<string, number>;
+  exercises: Record<string, boolean>;
+  notes: Record<string, string>;
 }

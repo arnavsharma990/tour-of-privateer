@@ -93,7 +93,7 @@ title        a verb phrase, not a noun phrase
 summary      one sentence: what you will be able to do
 body         1 concept + 1 example
            / 1 table or list when there are exactly 3-5 things
-interaction  terminal, quiz, or checkpoint
+interaction  terminal, quiz, exercise, or checkpoint
 ```
 
 What does *not* get its own step: installation alternatives (one step covers

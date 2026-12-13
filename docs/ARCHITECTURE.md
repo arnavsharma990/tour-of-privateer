@@ -95,7 +95,8 @@ type Block =
   | { type: "terminal"; title?: string; commands: { command: string; output: string[] }[] }
   | { type: "quiz"; questionHtml: string; options: { html: string; correct: boolean }[]; explanationHtml?: string }
   | { type: "callout"; tone: "note" | "tip" | "warning" | "danger"; title?: string; html: string }
-  | { type: "checkpoint"; items: string[] };
+  | { type: "checkpoint"; items: string[] }
+  | { type: "exercise"; key: string; promptHtml: string; answers: string[]; hintHtml?: string; successHtml?: string };
 ```
 
 HTML is produced by `markdown-it` at build time with raw HTML disabled. The

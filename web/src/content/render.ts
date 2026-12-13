@@ -261,6 +261,29 @@ function parseCallout(body: string, attrs: Record<string, string>, md: MarkdownR
   return { type: "callout", tone, title: attrs.title, html: md.render(body) };
 }
 
+function parseExercise(body: string, attrs: Record<string, string>, md: MarkdownRenderer): Block {
+  const answers = (attrs.answer ?? "")
+    .split("||")
+    .map((answer) => answer.trim())
+    .filter(Boolean);
+
+  if (answers.length === 0) throw new Error("an exercise needs answer=\"...\"");
+
+  const parts = body.split(/^---$/m);
+  const prompt = parts.shift() ?? "";
+  const explanation = parts.join("---").trim();
+  const promptHtml = md.render(prompt);
+
+  return {
+    type: "exercise",
+    key: attrs.id || stableKey(promptHtml + "\n" + answers.join("\n")),
+    promptHtml,
+    answers,
+    hintHtml: attrs.hint ? md.renderInline(attrs.hint) : undefined,
+    successHtml: explanation ? md.render(explanation) : undefined,
+  };
+}
+
 function parseCheckpoint(body: string, md: MarkdownRenderer): Block {
   const items = body
     .split(/\r?\n/)
@@ -298,6 +321,9 @@ export function renderBlocks(source: string, md: MarkdownRenderer = createMarkdo
         break;
       case "checkpoint":
         blocks.push(parseCheckpoint(segment.body, md));
+        break;
+      case "exercise":
+        blocks.push(parseExercise(segment.body, segment.attrs, md));
         break;
       default:
         throw new Error(`unknown directive :::${segment.name}`);

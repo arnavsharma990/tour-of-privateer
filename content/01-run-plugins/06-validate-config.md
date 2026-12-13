@@ -27,6 +27,12 @@ ok: github-repo
 Config is valid (1 target checked).
 :::
 
+:::exercise{answer="pvtr config validate" hint="It is a subcommand of `config`."}
+Which command checks `config.yml` the way `pvtr run` will read it?
+---
+It reports every problem it finds and exits `1` on errors.
+:::
+
 `validate` reports **every** problem instead of stopping at the first one. It
 also exits `1` on errors, which makes it a natural CI step before `pvtr run`.
 
