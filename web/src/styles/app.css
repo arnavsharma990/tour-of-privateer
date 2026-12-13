@@ -538,6 +538,15 @@
   letter-spacing: -0.045em;
 }
 
+.hero__title-accent {
+  color: inherit;
+}
+
+[data-theme="light"] .hero__title-accent {
+  color: var(--accent);
+  text-shadow: 0 0 28px rgba(11, 99, 246, 0.18);
+}
+
 .hero__tagline {
   max-width: 620px;
   margin-top: 16px;

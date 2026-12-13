@@ -24,7 +24,7 @@ export function Landing({ tour, onNavigate }: LandingProps) {
           <span className="dot" />
           <span>SDK {tour.manifest.versions.sdk}</span>
         </div>
-        <h1 className="hero__title">Tour of Privateer</h1>
+        <h1 className="hero__title">Tour of <span className="hero__title-accent">Privateer</span></h1>
         <p className="hero__tagline">{tour.manifest.tagline}</p>
         <p className="hero__description">{tour.manifest.description}</p>
 

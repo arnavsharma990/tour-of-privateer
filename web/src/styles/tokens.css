@@ -83,12 +83,12 @@
   --border: #e2e2dc;
   --border-strong: #c9c9c1;
   --text: #16181a;
-  --text-muted: #5e646b;
-  --text-faint: #8a9098;
+  --text-muted: #4b535c;
+  --text-faint: #68727d;
 
-  --accent: #146c63;
-  --accent-strong: #0f554e;
-  --accent-soft: rgba(20, 108, 99, 0.08);
+  --accent: #0b63f6;
+  --accent-strong: #0648b8;
+  --accent-soft: rgba(11, 99, 246, 0.08);
   --accent-ink: #ffffff;
   --warm: #8a6a2f;
   --warm-soft: rgba(138, 106, 47, 0.08);
