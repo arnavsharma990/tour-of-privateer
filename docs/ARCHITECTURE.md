@@ -240,6 +240,25 @@ transport errors; `Failed` is reserved for an observed control failure.
 It is a nested Go module so it can depend on a released SDK while the tour
 harness stays dependency-light. CI builds it separately.
 
+## Lab container
+
+`labs/` turns the tour into a hands-on environment without changing the content
+format:
+
+```text
+.devcontainer/devcontainer.json   Go + Node + pvtr + web dependencies
+labs/setup.sh                     install pvtr, build the plugin, pvtr install --local
+labs/target/main.go               local HTTP target with -hsts and -server flags
+labs/config.yml                   one target pointing at 127.0.0.1:8080
+labs/start-target.sh              run the target
+labs/run.sh                       run the plugin through pvtr
+labs/README.md                    exercises: make checks pass, fail, and error
+```
+
+The target and plugin are real processes, so the lab exercises the same
+contract the tour teaches. It is optional: the web tour has no runtime
+dependency on it.
+
 ## Testing strategy
 
 | Layer | Tool | What it proves |

@@ -116,14 +116,15 @@ what should the guide actually run?
 | **Copy/paste only** | none | low | none | necessary fallback, not enough alone |
 | **Scripted terminal** | none | medium | none | **default**: teaches command shape and expected output |
 | **Local real run** | pvtr + plugin + network | high | user's machine | **supported**: every command is real and copyable |
-| **Container / Codespace** | Docker or GitHub account | high | image drift, network | **later**: good for a workshop, heavy for a first page |
+| **Container / Codespace** | Docker or GitHub account | high | image drift, network | **prototype**: `.devcontainer` + `labs/` |
 | **Hosted sandbox** | service + secrets + abuse controls | high | cost, security | **out of scope for v1** |
 
-The prototype ships the first three tiers. The scripted terminal is the default
+The prototype ships copy/paste, the scripted terminal, real local runs, and a
+devcontainer lab with a local target. The scripted terminal is the default
 because it makes the first minute free: you can type `pvtr version` before you
 install anything. Real runs are marked as such and always include the exact
-commands. A sandbox adapter (`SandboxRunner` in the architecture doc) is the
-extension point if a container or hosted option is added later.
+commands. A hosted sandbox remains the extension point (`SandboxRunner` in the
+architecture doc).
 
 Why not a hosted sandbox now: a plugin run needs a binary, a config, a target,
 network egress, and a token. Every one of those is a security decision. A tour

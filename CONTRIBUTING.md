@@ -9,6 +9,7 @@ are better than large rewrites.
 - Node 22+ and npm
 - Git
 - Optional: a `pvtr` binary at the pinned release for the command check
+- Optional: Docker + Dev Containers for the hands-on lab (`labs/README.md`)
 
 ## Setup
 

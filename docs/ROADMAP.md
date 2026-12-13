@@ -15,6 +15,7 @@ Done in this repository:
 - Go content harness: load, validate (including word budget), stats, version
   drift, command extraction and checks against a binary.
 - Reference plugin with an embedded catalog and passing step tests.
+- Optional devcontainer lab with a local HTTP target and exercises.
 - Design, architecture, authoring, lifecycle and embedding docs.
 - CI skeleton for Go, web, content, and command checks.
 

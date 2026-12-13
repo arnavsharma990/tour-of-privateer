@@ -12,7 +12,8 @@ web/.vite/
 # Local tooling
 .DS_Store
 .idea/
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 *.log
 
 # Terminal recordings captured by tourctl
@@ -21,3 +22,5 @@ web/.vite/
 # Reference plugin build output
 examples/demo-plugin/demo
 examples/demo-plugin/evaluation_results/
+labs/target/target
+labs/evaluation_results/

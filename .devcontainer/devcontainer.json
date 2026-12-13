@@ -9,8 +9,11 @@
       "version": "22"
     }
   },
-  "postCreateCommand": "cd web && npm ci",
-  "forwardPorts": [5173],
+  "postCreateCommand": "npm --prefix web ci && bash labs/setup.sh",
+  "forwardPorts": [5173, 8080],
+  "remoteEnv": {
+    "PATH": "${containerEnv:HOME}/.local/bin:${containerEnv:PATH}"
+  },
   "customizations": {
     "vscode": {
       "extensions": ["golang.go", "esbenp.prettier-vscode"]

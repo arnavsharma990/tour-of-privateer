@@ -104,15 +104,18 @@ The web app is static.
 The terminal in the web app is a **recording**, not a sandbox. It teaches the
 shape of a session with no install, no network, and no risk. When a step needs a
 real machine it says so and gives you the exact commands to run locally. The
-prototype supports two tiers of interaction:
+prototype supports three tiers of interaction:
 
 1. **Scripted terminal** (default, zero setup): type commands, take a hint, or
    reveal the session.
 2. **Real local run** (optional): install `pvtr`, run the plugin, inspect the
    result file.
+3. **Devcontainer lab** (optional): a Codespace/devcontainer with `pvtr`, the
+   demo plugin and a local HTTP target, so you can make checks pass and fail on
+   purpose. See [`labs/README.md`](labs/README.md).
 
-A container/Codespace or hosted sandbox is a documented extension point, not a
-v1 requirement. See [`docs/DESIGN.md`](docs/DESIGN.md#interactivity).
+A hosted sandbox remains a documented extension point. See
+[`docs/DESIGN.md`](docs/DESIGN.md#interactivity).
 
 ## Staying current
 
@@ -147,6 +150,7 @@ change does not require rewriting a lesson. The full process is in
 ├── examples/
 │   ├── demo-catalog.yaml    # a tiny Gemara Layer 2 catalog
 │   └── demo-plugin/         # working reference plugin
+├── labs/                    # optional devcontainer lab: target, scripts, exercises
 ├── docs/                    # design, architecture, authoring, lifecycle, roadmap
 └── .github/workflows/       # CI: Go, web, content, command check
 ```
