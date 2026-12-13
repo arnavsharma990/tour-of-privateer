@@ -1,0 +1,9 @@
+targets:
+  demo:
+    plugin: local/demo
+    policy:
+      catalogs: [demo-baseline]
+      applicability: [public]
+    vars:
+      base_url: https://example.com
+      # token: set through PVTR_TARGETS_DEMO_VARS_TOKEN instead of committing it

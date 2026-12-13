@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tour of Privateer: learn to run signed plugins with the pvtr CLI, then build, test and publish your own plugin with the Privateer SDK."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <title>Tour of Privateer</title>
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("tour-of-privateer/theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          } else if (window.matchMedia?.("(prefers-color-scheme: light)").matches) {
+            document.documentElement.dataset.theme = "light";
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

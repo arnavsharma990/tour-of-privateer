@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: web (types, tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  go:
+    name: tourctl (tests, content validation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go run ./cmd/tourctl validate -content content
+
+  reference-plugin:
+    name: reference plugin (tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-plugin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: examples/demo-plugin/go.mod
+          cache-dependency-path: examples/demo-plugin/go.sum
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go build -o demo .
+
+  commands:
+    name: content commands (pinned pvtr)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      # Keep in sync with versions.pvtr in content/tour.yaml.
+      - run: go install github.com/privateerproj/pvtr@v0.25.0
+      - run: go run ./cmd/tourctl check -content content -pvtr "$(go env GOPATH)/bin/pvtr"

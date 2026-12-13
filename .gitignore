@@ -1,0 +1,23 @@
+# Web build
+web/node_modules/
+web/dist/
+web/coverage/
+web/.vite/
+
+# Go
+/bin/
+*.test
+*.out
+
+# Local tooling
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Terminal recordings captured by tourctl
+/tmp/
+
+# Reference plugin build output
+examples/demo-plugin/demo
+examples/demo-plugin/evaluation_results/

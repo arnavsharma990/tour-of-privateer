@@ -1,0 +1,53 @@
+# A deliberately tiny Gemara Layer 2 control catalog.
+#
+# It exists so the tour has a real catalog to generate a plugin from:
+#
+#   pvtr generate-plugin -p examples/demo-catalog.yaml -n demo -g acme
+#
+# The demo plugin in examples/demo-plugin embeds the same catalog.
+title: Demo Service Baseline
+metadata:
+  id: demo-baseline
+  type: ControlCatalog
+  gemara-version: v1.0.0
+  description: |
+    A one-control catalog used by the Tour of Privateer. It is intentionally
+    small: one family, one control, one requirement, two applicability groups.
+  author:
+    id: privateerproj
+    name: Privateer
+    type: Software
+  applicability-groups:
+    - id: public
+      title: Public endpoint
+      description: The service is reachable from the public internet.
+    - id: internal
+      title: Internal endpoint
+      description: The service is only reachable from inside the organization's network.
+
+families:
+  - id: transport
+    title: Transport Security
+    description: Controls about protecting data while it moves between systems.
+
+controls:
+  - id: DEMO-01
+    family: transport
+    title: Protect traffic in transit
+    objective: |
+      Ensure the service tells clients to use a protected transport and does
+      not serve sensitive responses over an unprotected one.
+    assessment-requirements:
+      - id: DEMO-01.01
+        text: |
+          When the service exposes an HTTP endpoint, responses MUST include a
+          Strict-Transport-Security header.
+        applicability:
+          - public
+      - id: DEMO-01.02
+        text: |
+          When the service exposes an HTTP endpoint, it MUST NOT advertise a
+          server product or version in response headers.
+        applicability:
+          - public
+          - internal

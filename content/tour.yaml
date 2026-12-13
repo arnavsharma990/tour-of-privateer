@@ -1,0 +1,40 @@
+# Tour of Privateer
+#
+# This manifest is the single source of truth for the tour's shape and the
+# versions its examples are checked against. `tourctl validate` enforces it and
+# `tourctl check` runs every `pvtr` command in the content against the pinned
+# CLI binary.
+schema: 1
+title: Tour of Privateer
+tagline: From your first `pvtr run` to your first published plugin.
+description: >-
+  A short, ordered tour of Privateer. Learn to run signed plugins with the
+  pvtr CLI, then build, test and publish your own plugin with the Privateer SDK.
+
+# Examples are verified against these releases. Bump them together with a
+# content review; see docs/CONTENT-LIFECYCLE.md.
+versions:
+  pvtr: v0.25.0
+  sdk: v1.36.0
+  go: "1.27"
+
+# Steps carry a `last-verified` date. Past this age, tourctl warns that the
+# step needs a fresh pass against current releases.
+stale-after-days: 180
+
+tracks:
+  - id: run-plugins
+    title: Run plugins with the CLI
+    short: Run
+    description: >-
+      Install pvtr, install a signed plugin, write a config, and read the
+      results. You leave knowing what the tool does and where to look when it
+      does not.
+    dir: 01-run-plugins
+  - id: build-plugins
+    title: Build plugins with the SDK
+    short: Build
+    description: >-
+      Generate a plugin, load a payload, write an evaluation step, run it
+      locally, test it, and publish it to grc.store.
+    dir: 02-build-plugins
