@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import tour from "virtual:tour";
+import { CommandPalette } from "./components/CommandPalette";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Landing } from "./components/Landing";
@@ -29,6 +30,7 @@ function TourApp() {
   const { theme, toggle } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const embed = new URLSearchParams(window.location.search).has("embed");
 
   const currentIndex = route.name === "step" ? tour.steps.findIndex((step) => step.id === route.id) : -1;
@@ -44,11 +46,22 @@ function TourApp() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (paletteOpen) {
+          setPaletteOpen(false);
+        } else {
+          setPaletteOpen(true);
+          setShortcutsOpen(false);
+        }
+        return;
+      }
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
 
       if (event.key === "Escape") {
+        setPaletteOpen(false);
         setShortcutsOpen(false);
         setSidebarOpen(false);
         return;
@@ -60,10 +73,11 @@ function TourApp() {
       }
       if (event.key === "/") {
         event.preventDefault();
-        document.querySelector<HTMLInputElement>("[data-search]")?.focus();
+        setPaletteOpen(true);
+        setShortcutsOpen(false);
         return;
       }
-      if (shortcutsOpen || route.name !== "step") return;
+      if (paletteOpen || shortcutsOpen || route.name !== "step") return;
 
       if (event.key === "ArrowRight" && currentStep) {
         markComplete(currentStep.id);
@@ -78,7 +92,7 @@ function TourApp() {
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [currentIndex, currentStep, markComplete, navigate, route, shortcutsOpen]);
+  }, [currentIndex, currentStep, markComplete, navigate, paletteOpen, route, shortcutsOpen]);
 
   return (
     <div className={`app ${embed ? "app--embed" : ""}`}>
@@ -92,7 +106,7 @@ function TourApp() {
           onToggleTheme={toggle}
           onHome={() => navigate({ name: "home" })}
           onMenu={() => setSidebarOpen((open) => !open)}
-          onShortcuts={() => setShortcutsOpen(true)}
+          onCommandPalette={() => setPaletteOpen(true)}
         />
       )}
 
@@ -123,6 +137,17 @@ function TourApp() {
           <Footer manifest={tour.manifest} />
         </main>
       </div>
+
+      {paletteOpen && (
+        <CommandPalette
+          tour={tour}
+          onClose={() => setPaletteOpen(false)}
+          onNavigate={(id) => navigate({ name: "step", id })}
+          onHome={() => navigate({ name: "home" })}
+          onToggleTheme={toggle}
+          onShowShortcuts={() => setShortcutsOpen(true)}
+        />
+      )}
 
       {shortcutsOpen && <ShortcutsDialog onClose={() => setShortcutsOpen(false)} />}
     </div>

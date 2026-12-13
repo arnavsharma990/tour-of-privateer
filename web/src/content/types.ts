@@ -58,6 +58,7 @@ export interface TourManifest {
   description?: string;
   versions: Record<string, string>;
   staleAfterDays?: number;
+  "max-step-words"?: number;
   tracks: TrackMeta[];
 }
 

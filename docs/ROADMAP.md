@@ -10,8 +10,10 @@ Done in this repository:
 
 - Content format, parser, and renderer for four directive types.
 - Two tracks, sixteen steps, quizzes, checkpoints, scripted terminals.
-- Progress, search, themes, keyboard shortcuts, deep links, embed mode.
-- Go content harness: load, validate, extract commands, check against a binary.
+- Official Privateer mark, minimalist layout, command palette, progress,
+  themes, keyboard shortcuts, deep links, embed mode.
+- Go content harness: load, validate (including word budget), stats, version
+  drift, command extraction and checks against a binary.
 - Reference plugin with an embedded catalog and passing step tests.
 - Design, architecture, authoring, lifecycle and embedding docs.
 - CI skeleton for Go, web, content, and command checks.

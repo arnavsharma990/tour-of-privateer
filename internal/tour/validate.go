@@ -39,9 +39,10 @@ func (i Issue) String() string {
 	return fmt.Sprintf("%s: %s: %s", i.Path, i.Severity, i.Message)
 }
 
-// ValidateOptions controls the checks that depend on the calendar.
+// ValidateOptions controls the checks that depend on the calendar or budget.
 type ValidateOptions struct {
 	StaleAfterDays int
+	MaxWords       int
 	Now            time.Time
 }
 
@@ -121,6 +122,11 @@ func Validate(t *Tour, opts ValidateOptions) []Issue {
 		if strings.TrimSpace(step.Body) == "" {
 			add(step.Path, Error, "step body is empty")
 		}
+		if opts.MaxWords > 0 {
+			if words := CountWords(step.Body); words > opts.MaxWords {
+				add(step.Path, Warning, "step is %d words, over the %d-word bite-size budget", words, opts.MaxWords)
+			}
+		}
 
 		verified := parseDate(step.LastVerified)
 		if step.LastVerified == "" {
@@ -156,8 +162,17 @@ func Validate(t *Tour, opts ValidateOptions) []Issue {
 	return issues
 }
 
-func validateBody(step Step, add func(string, Severity, string, ...any)) {
-	lines := strings.Split(step.Body, "\n")
+type directiveBlock struct {
+	Name string
+	Body string
+}
+
+// scanDirectives returns every ::: block and any structural problems. Fenced
+// code is opaque, so a ::: inside a sample never opens a block.
+func scanDirectives(markdown string) ([]directiveBlock, []string) {
+	lines := strings.Split(markdown, "\n")
+	var blocks []directiveBlock
+	var problems []string
 	var fence string
 
 	for index := 0; index < len(lines); index++ {
@@ -199,21 +214,35 @@ func validateBody(step Step, add func(string, Severity, string, ...any)) {
 			}
 		}
 		if !closed {
-			add(step.Path, Error, "unclosed directive :::%s", name)
-			return
+			problems = append(problems, fmt.Sprintf("unclosed directive :::%s", name))
+			return blocks, problems
 		}
+		blocks = append(blocks, directiveBlock{Name: name, Body: strings.Join(lines[start:index], "\n")})
+	}
 
-		body := strings.Join(lines[start:index], "\n")
-		if !knownDirectives[name] {
-			add(step.Path, Error, "unknown directive :::%s", name)
+	if fence != "" {
+		problems = append(problems, "unclosed code fence")
+	}
+	return blocks, problems
+}
+
+func validateBody(step Step, add func(string, Severity, string, ...any)) {
+	blocks, problems := scanDirectives(step.Body)
+	for _, problem := range problems {
+		add(step.Path, Error, "%s", problem)
+	}
+
+	for _, block := range blocks {
+		if !knownDirectives[block.Name] {
+			add(step.Path, Error, "unknown directive :::%s", block.Name)
 			continue
 		}
 
-		switch name {
+		switch block.Name {
 		case "terminal":
 			count := 0
-			for _, bodyLine := range strings.Split(body, "\n") {
-				if strings.HasPrefix(bodyLine, "$ ") {
+			for _, line := range strings.Split(block.Body, "\n") {
+				if strings.HasPrefix(line, "$ ") {
 					count++
 				}
 			}
@@ -222,8 +251,8 @@ func validateBody(step Step, add func(string, Severity, string, ...any)) {
 			}
 		case "quiz":
 			options, correct := 0, 0
-			for _, bodyLine := range strings.Split(body, "\n") {
-				if match := quizOption.FindStringSubmatch(bodyLine); match != nil {
+			for _, line := range strings.Split(block.Body, "\n") {
+				if match := quizOption.FindStringSubmatch(line); match != nil {
 					options++
 					if match[1] == "+" {
 						correct++
@@ -238,8 +267,8 @@ func validateBody(step Step, add func(string, Severity, string, ...any)) {
 			}
 		case "checkpoint":
 			count := 0
-			for _, bodyLine := range strings.Split(body, "\n") {
-				if checkpointItem.MatchString(bodyLine) {
+			for _, line := range strings.Split(block.Body, "\n") {
+				if checkpointItem.MatchString(line) {
 					count++
 				}
 			}
@@ -247,10 +276,6 @@ func validateBody(step Step, add func(string, Severity, string, ...any)) {
 				add(step.Path, Error, "a checkpoint needs at least one `- item`")
 			}
 		}
-	}
-
-	if fence != "" {
-		add(step.Path, Error, "unclosed code fence")
 	}
 }
 

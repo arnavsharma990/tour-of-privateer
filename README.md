@@ -39,16 +39,18 @@ check. Each track ends with a checkpoint rather than a certificate.
 
 ## What is in this prototype
 
-- **A real web app** (`web/`) with track navigation, progress that survives a
-  reload, keyboard shortcuts, quizzes, checkpoints, light/dark themes, and a
-  scripted terminal you can type into, take hints from, or reveal.
+- **A real web app** (`web/`) with the official Privateer mark, track
+  navigation, progress that survives a reload, a keyboard command palette
+  (`⌘K` / `Ctrl K`), quizzes, checkpoints, light/dark themes, and a scripted
+  terminal you can type into, take hints from, or reveal.
 - **Content as Markdown** (`content/`), not hard-coded JSX. A custom directive
   syntax (`:::terminal`, `:::quiz`, `:::callout`, `:::checkpoint`) compiles to a
   serializable JSON AST at build time.
 - **A Go content harness** (`cmd/tourctl`, `internal/tour`) that validates the
-  manifest, frontmatter, directive structure, quiz answers, local links, and
-  freshness. It can also run every `pvtr` command in the content against a
-  pinned CLI binary.
+  manifest, frontmatter, directive structure, quiz answers, local links,
+  freshness and the per-step word budget; measures the tour with `stats`;
+  compares pins with GitHub releases; and runs every `pvtr` command in the
+  content against a pinned CLI binary, rejecting hidden aliases.
 - **A working reference plugin** (`examples/demo-plugin/`) with an embedded
   Gemara catalog, a typed payload, two typed steps, and table-driven tests.
 - **Version pinning** in `content/tour.yaml` (`pvtr`, SDK, Go) plus a
@@ -69,6 +71,8 @@ npm run dev            # http://localhost:5173
 # content harness
 cd ..
 go run ./cmd/tourctl validate -content content
+go run ./cmd/tourctl stats -content content
+go run ./cmd/tourctl versions -content content
 go run ./cmd/tourctl commands -content content
 
 # if you have the pinned pvtr binary
@@ -111,10 +115,11 @@ versions:
 ```
 
 Each step carries `last-verified`. `tourctl validate` warns when a step is older
-than `stale-after-days`, and CI can run `tourctl check` with the pinned binary to
-prove every `pvtr` subcommand in the content still exists and is listed by the CLI. Terminal output is
-kept illustrative and trimmed, so a small output change does not require
-rewriting a lesson. The full process is in
+than `stale-after-days` or longer than the word budget, `tourctl versions`
+compares the pins with GitHub releases, and CI runs `tourctl check` with the
+pinned binary to prove every `pvtr` subcommand still exists and is listed by
+the CLI. Terminal output is kept illustrative and trimmed, so a small output
+change does not require rewriting a lesson. The full process is in
 [`docs/CONTENT-LIFECYCLE.md`](docs/CONTENT-LIFECYCLE.md).
 
 ## Repository map

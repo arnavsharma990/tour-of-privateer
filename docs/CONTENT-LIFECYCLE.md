@@ -43,6 +43,7 @@ release ships the new commands.
 
 Triage in this order:
 
+- [ ] Run `tourctl versions -content content` to see whether the pins are behind.
 - [ ] Read the release notes for **removed or renamed** commands, flags, config
       keys, and exported SDK identifiers.
 - [ ] Bump the pin in `tour.yaml` only after the review, not before.

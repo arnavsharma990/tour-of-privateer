@@ -27,16 +27,11 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(900px 520px at 12% -10%, rgba(94, 234, 212, 0.09), transparent 62%),
-    radial-gradient(760px 460px at 100% 0%, rgba(96, 165, 250, 0.07), transparent 60%),
-    radial-gradient(700px 500px at 60% 110%, rgba(251, 191, 36, 0.04), transparent 60%);
+  background: radial-gradient(1100px 560px at 50% -20%, rgba(139, 211, 199, 0.04), transparent 70%);
 }
 
 [data-theme="light"] body::before {
-  background:
-    radial-gradient(900px 520px at 12% -10%, rgba(15, 118, 110, 0.07), transparent 62%),
-    radial-gradient(760px 460px at 100% 0%, rgba(29, 78, 216, 0.06), transparent 60%);
+  background: radial-gradient(1100px 560px at 50% -20%, rgba(20, 108, 99, 0.035), transparent 70%);
 }
 
 img,
@@ -97,16 +92,15 @@ pre {
 
 kbd {
   display: inline-block;
-  min-width: 20px;
-  padding: 2px 6px;
-  font-size: 11px;
+  min-width: 18px;
+  padding: 1px 5px;
+  font-size: 10px;
   line-height: 1.4;
   text-align: center;
-  color: var(--text);
+  color: var(--text-muted);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-bottom-width: 2px;
-  border-radius: 5px;
+  border-radius: 3px;
 }
 
 .sr-only {

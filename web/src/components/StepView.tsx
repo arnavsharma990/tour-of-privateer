@@ -58,23 +58,23 @@ export function StepView({ tour, step, onNavigate, onHome }: StepViewProps) {
     <article className="step" key={step.id}>
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <button type="button" onClick={onHome}>Tour</button>
-        <Icon name="chevron-right" size={12} />
+        <Icon name="chevron-right" size={11} />
         <span>{track?.title}</span>
-        <Icon name="chevron-right" size={12} />
-        <span>Step {trackIndex + 1}</span>
+        <Icon name="chevron-right" size={11} />
+        <span>{trackIndex + 1} of {track?.steps.length}</span>
       </nav>
 
       <header className="step__header">
         <div className="step__meta">
-          <span className={`pill pill--${step.track === "run-plugins" ? "accent" : "warm"}`}>
-            {track?.short ?? step.track}
-          </span>
-          <span className="step__meta-item"><Icon name="clock" size={14} /> {step.minutes} min</span>
+          <span>{step.minutes} min</span>
           {step.lastVerified && (
-            <span className="step__meta-item" title="Last checked against the pinned releases">
-              <Icon name="shield" size={14} /> verified {step.lastVerified}
-            </span>
+            <>
+              <span className="dot" />
+              <span title="Last checked against the pinned releases">verified {step.lastVerified}</span>
+            </>
           )}
+          <span className="dot" />
+          <span>{track?.short ?? step.track}</span>
         </div>
         <h1>{step.title}</h1>
         <p className="step__summary">{step.summary}</p>

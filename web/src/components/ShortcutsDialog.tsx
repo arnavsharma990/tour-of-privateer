@@ -6,9 +6,10 @@ interface ShortcutsDialogProps {
 }
 
 const SHORTCUTS: Array<[string, string]> = [
+  ["⌘K / Ctrl K", "Search steps and commands"],
   ["→ / ←", "Next or previous step"],
   ["?", "Toggle this dialog"],
-  ["/", "Focus the step search"],
+  ["/", "Open search"],
   ["Esc", "Close a dialog"],
 ];
 

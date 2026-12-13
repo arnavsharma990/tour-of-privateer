@@ -21,6 +21,7 @@ type Manifest struct {
 	Description    string            `yaml:"description"`
 	Versions       map[string]string `yaml:"versions"`
 	StaleAfterDays int               `yaml:"stale-after-days"`
+	MaxStepWords   int               `yaml:"max-step-words"`
 	Tracks         []TrackMeta       `yaml:"tracks"`
 }
 

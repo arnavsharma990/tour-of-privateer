@@ -22,6 +22,10 @@ versions:
 # step needs a fresh pass against current releases.
 stale-after-days: 180
 
+# A step over this many words (outside fenced code) gets a warning. Bite size
+# is a design goal, so the harness enforces a budget.
+max-step-words: 350
+
 tracks:
   - id: run-plugins
     title: Run plugins with the CLI

@@ -126,9 +126,13 @@ the signer is pinned" is.
 
 ```bash
 go run ./cmd/tourctl validate -content content
+go run ./cmd/tourctl stats -content content
 go run ./cmd/tourctl check -content content -pvtr /path/to/pinned/pvtr
 cd web && npm test && npm run build
 ```
+
+`stats` is the bite-size check: a step over the manifest's `max-step-words`
+also gets a warning from `validate`.
 
 - [ ] Frontmatter is complete and the date is today's real check.
 - [ ] Every command in the step was actually run.

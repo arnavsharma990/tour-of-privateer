@@ -101,6 +101,16 @@ func TestValidateWarnsWhenStale(t *testing.T) {
 	}
 }
 
+func TestValidateWarnsOverWordBudget(t *testing.T) {
+	tour := validTour()
+	tour.Steps[0].Body = "one two three four five six"
+
+	issues := Validate(tour, ValidateOptions{MaxWords: 5})
+	if !hasIssue(issues, "bite-size budget") {
+		t.Fatalf("expected a word budget warning, got %v", issues)
+	}
+}
+
 func TestValidateFindsEmptyTerminal(t *testing.T) {
 	tour := validTour()
 	tour.Steps[0].Body = ":::terminal{title=\"Nope\"}\nno prompt here\n:::"

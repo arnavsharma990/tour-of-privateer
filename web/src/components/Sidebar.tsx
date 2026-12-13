@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import type { Tour } from "../content/types";
 import { useProgress } from "../hooks/useProgress";
 import { Icon } from "./Icon";
-import { ProgressRing } from "./ProgressRing";
 
 interface SidebarProps {
   tour: Tour;
@@ -40,31 +39,33 @@ export function Sidebar({ tour, currentStepId, open, onNavigate, onClose }: Side
       <aside className={`sidebar ${open ? "sidebar--open" : ""}`} aria-label="Tour steps">
         <div className="sidebar__head">
           <div className="sidebar__progress">
-            <ProgressRing value={completedCount} total={total} size={46} stroke={4} />
-            <div>
-              <div className="sidebar__progress-title">Your progress</div>
-              <div className="sidebar__progress-sub">
-                {completedCount} of {total} steps
-              </div>
+            <div className="sidebar__progress-top">
+              <span>Progress</span>
+              <span>
+                {completedCount}/{total}
+              </span>
+            </div>
+            <div className="bar">
+              <span style={{ width: `${total ? (completedCount / total) * 100 : 0}%` }} />
             </div>
           </div>
           <button type="button" className="icon-button sidebar__close" onClick={onClose} aria-label="Close step list">
-            <Icon name="close" size={18} />
+            <Icon name="close" size={17} />
           </button>
         </div>
 
         <label className="search">
-          <Icon name="search" size={16} />
+          <Icon name="search" size={15} />
           <input
             data-search
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search the tour"
-            aria-label="Search the tour"
+            placeholder="Filter steps"
+            aria-label="Filter the tour"
           />
           {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="Clear search">
-              <Icon name="close" size={14} />
+            <button type="button" onClick={() => setQuery("")} aria-label="Clear filter">
+              <Icon name="close" size={13} />
             </button>
           )}
         </label>
@@ -92,11 +93,8 @@ export function Sidebar({ tour, currentStepId, open, onNavigate, onClose }: Side
                           onClick={() => onNavigate(step.id)}
                           aria-current={currentStepId === step.id ? "step" : undefined}
                         >
-                          <span className="stepnav__marker">
-                            {done ? <Icon name="check" size={12} /> : null}
-                          </span>
+                          <span className="stepnav__marker">{done ? <Icon name="check" size={10} /> : null}</span>
                           <span className="stepnav__title">{step.title}</span>
-                          <span className="stepnav__minutes">{step.minutes}m</span>
                         </button>
                       </li>
                     );
@@ -113,7 +111,13 @@ export function Sidebar({ tour, currentStepId, open, onNavigate, onClose }: Side
             <span>pvtr {tour.manifest.versions.pvtr}</span>
             <span>SDK {tour.manifest.versions.sdk}</span>
           </div>
-          <button type="button" className="link-button" onClick={() => { if (window.confirm("Reset all tour progress?")) reset(); }}>
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              if (window.confirm("Reset all tour progress?")) reset();
+            }}
+          >
             Reset progress
           </button>
         </div>

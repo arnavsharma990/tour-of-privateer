@@ -127,8 +127,10 @@ web/src/
 │   ├── Sidebar.tsx         search, tracks, progress, reset
 │   ├── StepView.tsx        breadcrumb, blocks, prev/next
 │   ├── Terminal.tsx        scripted session state machine
+│   ├── CommandPalette.tsx  ⌘K search + actions
 │   ├── Quiz.tsx            radio fieldset + explanation
 │   ├── Checkpoint.tsx      persisted checklist
+│   ├── Logo.tsx            official Privateer mark
 │   ├── Callout.tsx         tone + icon + Markdown
 │   ├── Markdown.tsx        HTML + delegated copy buttons
 │   └── ...
@@ -195,9 +197,11 @@ Commands:
 
 | Command | Purpose |
 | --- | --- |
-| `tourctl validate -content content` | manifest, frontmatter, directives, quizzes, checkpoints, links, staleness |
+| `tourctl validate -content content` | manifest, frontmatter, directives, quizzes, checkpoints, links, staleness, word budget |
 | `tourctl commands -content content` | list every unique `pvtr` invocation and where it came from |
-| `tourctl check -content content -pvtr ./bin/pvtr` | validate, then prove each command's subcommand exists |
+| `tourctl stats -content content` | steps, minutes, words, directives and commands, per track and per step |
+| `tourctl versions -content content` | compare the pinned pvtr and SDK versions with GitHub releases |
+| `tourctl check -content content -pvtr ./bin/pvtr` | validate, then prove each command's subcommand exists and is listed |
 | `tourctl version` | tool version |
 
 Exit codes: `0` clean (warnings allowed), `1` content or command errors, `2`
@@ -244,6 +248,7 @@ harness stays dependency-light. CI builds it separately.
 | Progress store | Vitest | malformed storage falls back safely |
 | Go loader/validator | `go test` | frontmatter, duplicates, bad quizzes, links, staleness |
 | Command extractor | `go test` | prompts, fences, dedupe, help args, fake binary |
+| Components | Vitest + Testing Library | terminal state, quiz feedback, palette search |
 | Web build | `tsc --noEmit && vite build` | types and bundling |
 | Content | `tourctl validate` | the shipped tour is structurally sound |
 | CLI examples | `tourctl check` | every `pvtr` command exists in the pinned release |

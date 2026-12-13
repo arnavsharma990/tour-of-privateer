@@ -1,4 +1,4 @@
-.PHONY: help dev build preview test web-test go-test plugin-test validate check fmt clean
+.PHONY: help dev build preview test web-test go-test plugin-test validate stats versions check fmt clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -25,6 +25,12 @@ plugin-test: ## Run the reference plugin tests
 
 validate: ## Validate every content step with tourctl
 	go run ./cmd/tourctl validate -content content
+
+stats: ## Measure steps, minutes, words, directives and commands
+	go run ./cmd/tourctl stats -content content
+
+versions: ## Compare pinned pvtr and SDK versions with GitHub releases
+	go run ./cmd/tourctl versions -content content
 
 check: validate test build ## What CI runs
 
