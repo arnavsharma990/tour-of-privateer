@@ -92,9 +92,9 @@ Or use the Makefile from the repository root: `make dev`, `make validate`,
 
 The web app is static.
 
-- **Vercel**: import this repository and leave the root directory at the repo
-  root. The checked-in `vercel.json` installs `web/`, builds it, and serves
-  `web/dist`. Hash routing means no rewrite rules are needed.
+- **Vercel**: import this repository and set the project **Root Directory** to
+  `web`. The checked-in `web/vercel.json` installs, builds, and serves `dist`.
+  Hash routing means no rewrite rules are needed.
 - **Any static host**: `cd web && npm ci && npm run build`, then serve
   `web/dist`. Set `TOUR_BASE` when serving from a subpath.
 

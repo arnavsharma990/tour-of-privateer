@@ -23,9 +23,9 @@ TOUR_CONTENT_DIR=/path/to/tour-content npm run build
 
 - **GitHub Pages**: publish `web/dist` from a workflow, set `TOUR_BASE` to the
   repository path.
-- **Vercel**: import the repository. `vercel.json` at the root defines the
-  install command, build command, and `web/dist` output, so no dashboard
-  overrides are needed.
+- **Vercel**: import the repository and set the project Root Directory to
+  `web`. `web/vercel.json` defines the install command, build command, and
+  `dist` output, so no dashboard overrides are needed.
 - **Netlify/Cloudflare Pages**: build command `cd web && npm ci && npm run
   build`, publish directory `web/dist`.
 - **Docs site**: copy `web/dist` into the site's static assets and link to it.
